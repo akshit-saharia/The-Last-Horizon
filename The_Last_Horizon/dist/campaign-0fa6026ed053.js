@@ -1,0 +1,445 @@
+const cast=[["Cassian Vale", "The reluctant leader", "Six years ago, a rescue mission cost thousands of lives. Cassian took the blame, left military command and went into private salvage. His younger sister disappeared during the operation. When her voice comes over a damaged receiver, he gets a second chance to bring her home."], ["Elara Voss", "The detective", "A criminal investigator, scientist and strategist, Elara can usually tell what a suspect did by studying what they left untouched. Her most difficult case begins when she finds notes in her handwriting dated centuries into the future."], ["Zevran Kael", "The last wanderer", "Zevran makes a living retrieving treasures from ruins. He remembers nothing of his childhood. Lately, machines have been greeting him by a title he has never heard before. The First Son."], ["Nyra Solen", "Interstellar pilot", "Nyra was away on a mission when Elarion vanished. Convinced she is its last survivor, she returns to empty space and listens for a familiar voice. Her ability to navigate without reliable instruments eventually gives whole populations a way home."], ["Darius Kade", "Heavy weapons specialist", "Darius recognises his own designs in the weapons tearing apart Solkar. Someone has turned years of his research against the people he hoped to protect. Understanding those designs gives him a way through Malgrath’s armour."], ["Lyra Thorne", "Temporal physicist", "Lyra tried to reverse her father’s death and opened a passage into The Hollow. An older version of herself now wants her to help the enemy."], ["Riven Ash", "Intergalactic thief", "Seraphyne hired Riven before he met the others. She knows what he would do to have his family back."], ["Soren Dray", "Alien warrior", "Soren’s people worship Vaelith. Challenging their god could cost him his home and his identity."], ["Mira Quell", "Doctor and biologist", "Three years after her daughter was declared dead, Mira hears her in a dream shared by strangers."], ["Atlas-9", "Sentient android", "Built from Architect technology, Atlas dreams of killing his friends and dying to protect them."], ["Kaia Ren", "Elemental guardian", "Kaia draws heat, ice and atmospheric energy from the life force of her dying planet."], ["Orion West", "Archaeologist and inventor", "Orion follows the trail of his grandfather’s lost expedition."], ["Malgrath", "The Worldbreaker", "A seven-foot conqueror who considers strength the only legitimate claim to authority, Malgrath leads the invasions. His warhammer alters the weight of objects and sends gravitational shockwaves through fortifications. Mechanical war beasts and orbital bombardments force defenders out of cover."], ["Seraphyne", "The Weaver of Minds", "Seraphyne enters a memory, finds the moment a person most wants to change and builds a convincing life around that wish. Neural threads and illusion blades let her turn allies against one another, create copies of heroes and trap entire crews in shared dreams."], ["Varkon", "The Eternal Hunter", "Varkon once led a team that defeated Vaelith. He lived long enough to watch everyone he saved die in the Great Collapse. Vaelith recovered him from the ruins of that universe. Loyalty came easily after that."], ["Vaelith", "The Last Architect", "Nine million years ago, the Architects’ greatest scientist discovered the Great Collapse. Every possible future would converge at a single point. Beyond it, nothing could exist. Vaelith built the Continuum Engine to prevent it. When his first attempt failed, he reconstructed the universe and tried again. Across millions of years of subjective experience, he witnessed 11,999 endings. Each time he watched people form friendships, raise children and build cities he knew would disappear."]], chapters=[["The Day the Sky Went Silent", "Earth", 0], ["The Temple Above the Clouds", "Aetheris", 2], ["The Murder That Never Happened", "Veyra", 1], ["Beneath a Thousand Oceans", "Nerath", 11], ["Ghosts in the Stars", "Elarion’s orbit", 3], ["The Thief of Impossible Things", "Veyra", 6], ["The Machine That Dreamed", "Earth Defence Network", 9], ["The Prison of Yesterday", "Kryos", 5], ["The Price of Fire", "Solkar", 4], ["A God Made of Lies", "Sacred moon of Tharion", 7], ["The Children of the Hollow", "Orbital hospital", 8], ["When Two Skies Collide", "Aetheris", 10], ["The Death of a Titan", "Fragments of Aetheris", 4], ["The Man Who Knew Everything", "Veyra", 1], ["Blood of the Architect", "Architect ruins", 2], ["The Beautiful Lie", "Eidolon", 6], ["The Soldiers of Tomorrow", "Interdimensional military station", 7], ["Zero Hour", "Earth", 0], ["A Universe in a Bottle", "The Hollow", 5], ["The Forgotten Equation", "Orinth", 11], ["The Last Flight of the Phoenix", "Interdimensional space", 3], ["The Woman Behind the Nightmare", "Shared memory dimension", 8], ["The Last Command", "Citadel network", 9], ["Before the End", "Heart of the Citadel", 10], ["The Last Horizon", "Citadel of Zero", 3]], restoration=["Absorb the destructive surge and redirect it into restoration.", "Set a sequence that prevents any one mind from taking control.", "Activate the original Architect restoration protocol.", "Guide preserved populations back to their worlds.", "Build the physical network that distributes energy.", "Separate conflicting timelines and stabilise the present.", "Retrieve the security key from the collapsing inner chamber.", "Hold off automated defences while the others work.", "Preserve the biological identities of the missing people.", "Transfer memories without overwriting personalities.", "Use the seed to stabilise the planetary cores.", "Restore the Architects’ original instructions."], endings=["Reunites with his sister and starts an interplanetary rescue organisation.", "Opens an agency for unexplained cosmic phenomena.", "Goes exploring again, free to decide who he wants to be.", "Returns to her family and commands an exploration fleet.", "Converts his military inventions into tools for rebuilding cities.", "Accepts her father’s death and opens an institute for responsible temporal research.", "Recovers his memories, reconciles with his surviving family and hunts treasures with Zevran.", "Helps his people build a future independent of their former god.", "Comes home with her daughter and establishes medical facilities across the restored worlds.", "Removes his last directive and becomes the first Architect android recognised as an independent citizen.", "Enjoys an ordinary life on the planet she saved, without her powers.", "Completes his grandfather’s research and opens a museum of lost civilisations."];;
+const faces=['one.webp','two.webp','three.webp','nerath.webp','orbit.webp','riven.webp','atlas.webp'],ids=[0,2,1,11,3,6,9];
+const acts=['The unsolvable mystery','The enemy revealed','The fall of the heroes','The last possibility','The last horizon'];
+const abilities=[
+['Gravity well','Lift steel wreckage and hurl attackers back with your gauntlet. Kinetic shielding can cover an evacuation party.','#64ebff'],
+['Temporal reconstruction','Rebuild the last movements of a victim from traces of light. A short temporal lock arrests machines in mid-flight.','#ffce82'],
+['Spatial rift','Fold a gap in space to reach a distant ledge. Twin blades turn the same energy into a close-range attack.','#c49aff'],
+['Stellar navigation','See paths through unstable gravity even when instruments fail.','#72c8ff'],
+['Mass forge','Reshape armour and debris into charged artillery.','#ff7954'],
+['Time reversal','Roll an object back through its own history.','#b0ccff'],
+['Shadow veil','Bend the light around a moving body until it disappears.','#9989ff'],
+['Plasma reflection','Store the energy of a blow and return it with a spear.','#ffe487'],
+['Living shield','Grow fields that mend the tissue of anyone inside.','#69ecac'],
+['Machine communion','Transfer awareness to a network of machines.','#8af1d4'],
+['Elemental transference','Pull heat out of the atmosphere to form ice and fire.','#ff966b'],
+['Relic resonance','Wake a buried machine by reproducing its original frequencies.','#ffda95'],
+['Worldbreaker','Concentrate the weight of a city into a single hammer blow.','#ff6738'],
+['Mirror mind','Build a convincing world around the memory someone most wants to change.','#e49ffc'],
+['Dimensional hunt','Pierce the barrier between worlds to intercept a fleeing target.','#aa96ff'],
+['Causality','Predict whole civilisations and rebuild a universe around a chosen outcome.','#ffc464']
+];
+const objectives=[
+[
+['Get back onto the elevator','Hang on to the ledge and press Space to pull yourself up.'],
+['Free the trapped passengers','Run up the centre aisle. Use Q near the fallen orange girder to lift it.'],
+['Start the evacuation','Use the blue console on the left side of the arch. Press E.'],
+['Keep the evacuation shield up','Stay near the evacuees and activate R. The shield moves with you. Keep them inside the blue dome until the shuttle closes.'],
+['Make the salvage delivery','Take the replacement fuse to the control desk at the far end of the platform.'],
+['Clear the defence machines','Hold J or left click to fire. Use Q to pull drones together, R to block, F up close. Dodge red circles with C.'],
+['Stop the siege walker','Stand beside a blue capacitor. Dodge the mortar when its red circle stops moving. The explosion will expose the walker’s core.'],
+['Reach the emergency tram','Board the tram on the right to reach the orbital elevator.']
+],
+[
+['Follow Orion to the broken span','Approach the violet edge. Q folds space to the next island. The dash is guided.'],
+['Cross the disappearing bridge','Dash from each violet marker to reach the sun wheel. The second platform falls away after you land.'],
+['Rebuild the temple causeway','Operate the sun and moon controls. Both causeway sections must point towards the temple. Watch the bridge turn as you work.'],
+['Climb the waterfall steps','Cross the repaired bridge and climb the ledges with Space. Follow the water flowing up.'],
+['Trick the guardian into breaking the seals','Stand inside a gold seal. When the beam locks red, dodge away. Break both seals.'],
+['Take down the temple guardian','The core opens after each slam. Dodge its shockwave and attack. Q dashes towards the guardian, F strikes with your blades.'],
+['Enter the inner chamber','Go through the opened gate. Approach the floating violet Axiom and press E.']
+],
+[
+['Scan the sealed office','Activate Q. Inspect the door panel, the scientist and the security recorder with E. Your casebook keeps every finding.'],
+['Reconstruct the last minutes','Activate the amber timeline console beside the window. Review both events and compare their times.'],
+['Search the false wall','Replay the final trace with Q. Follow the scientist to the loose wall panel on the right.'],
+['Intercept the courier drone','Cross the rooftops. Use Q near a moving sentry to freeze it. Reach the courier at the end of the elevated walkway.'],
+['Recover the stolen page','Disable the sentries, then get near the courier. Use Q to stop it and press E while it is frozen.'],
+['Read the final page','At home, walk to the desk and open the notebook.']
+]
+];
+const openings=[
+[['Orbital elevator 07','“Cassian! Forty-three people are still on the upper deck!”'],['Cassian','“Then I’d better start climbing.”']],
+[['Orion','“Nine million years and those stones are still moving. We’re looking for a map, Zev. Try to leave the temple standing.”'],['Zevran','“Every ancient temple I’ve entered has tried to kill me. At this point, I consider it a traditional welcome.”']],
+[['Dispatch','“One entrance. Locked from the inside. No weapon. The victim was studying the planets that went missing.”'],['Elara','“Seal the roof. And leave the clocks alone.”']]
+];
+const endingsText=[
+[['Earth  /  After the evacuation','“You saw it vanish. You were looking right at it.”\nThe pilot turns to Cassian. “What’s Elarion?”'],['Unknown signal','A salvage radio, silent for six years, picks up his sister’s voice.'],['Cassian’s sister','“Cassian, please listen to me. We didn’t die. And whatever you do, don’t let them bring us back.”']],
+[['Temple archive','The violet Axiom of Space rises into Zevran’s hands. A voice fills the chamber.\n“Identity confirmed. Welcome home, First Son.”'],['Orion','“That face. Zev, that’s you.”'],['Zevran','“How old is it?”'],['Orion','“I just checked twice. Nine million years.”']],
+[['The last entry','“At exactly 11:47 PM, someone will knock on your door. Do not open it.”'],['11:46 PM','Elara holds the page up to the window. Even the way the writer corrects a seven is unmistakable. It’s her handwriting.'],['11:47 PM','[Three knocks at the door.]'],['First Light  /  End of chapter 03','Somewhere above the clouds, a temple remembers a man who has never been there. On Earth, a brother remembers a world no one else can name. Elara turns the page.']]
+];
+const act=i=>Math.floor(i/6);
+
+objectives.push([
+ ['Follow the expedition beacons','Swim with WASD. Space rises, Z dives. Press Q near each amber beacon to hear the expedition log. Hold Shift for a burst of speed.'],
+ ['Reach the submerged lock','Pass beneath the leviathan. Use R if it gets close. Swim to the circular hatch and press E.'],
+ ['Balance the flood chambers','Approach the brass console. Pour water between the three chambers until the two large tanks each hold four units. H suggests a transfer.'],
+ ['Cross the rising causeway','Follow the lit plinths. Hold W and Space together to jump each gap. The tether catches you if you fall.'],
+ ['Align the celestial instrument','At the far pedestal, rotate each orbit until its star meets the matching hollow circle. H will point out the next turn.'],
+ ['Identify the twelve chambers','Stand between the pairs of amber pods. Press Q at each pair to compare both genetic signatures.'],
+ ['Read the prediction','Approach the globe beyond the final pair of chambers and press E to compare dates.']
+],[
+ ['Locate the missing transmission','Fly toward the orange distress recorder. W and S control thrust, A and D steer, Space climbs, Z descends. Q guides you along a safe path.'],
+ ['Draw the fighters away','Fly to the transport’s distress marker. Press Q there to trace a decoy route, then follow the blue gates away from the civilians.'],
+ ['Protect the civilian transport','Hold J or left click to fire. Move toward a fighter to lock on. Q widens your firing arc. Dodge the red tracking beams with C or shield with R.'],
+ ['Thread the asteroid field','Steer through each ring. Press Q for guided steering and R for shields. You can shoot smaller rocks with J.'],
+ ['Dock at the relay station','Fly to the blue docking ring. Press E to leave the ship.'],
+ ['Cross the unpowered station','Float to the two amber tether points and reconnect them with E. Space rises and Z descends. Q plots a safe flight path. R blocks the arcs.'],
+ ['Investigate the fracture','Use the last tether to reach the observation window. Approach the fracture and press E.']
+]);
+openings.push([
+ ['Nerath  /  1,860 metres below the surface','Orion turns the dial on a battered brass receiver. A three-note whistle comes back through the water.'],
+ ['Orion','“When I was little, that was how Grandpa called me home for dinner.”'],
+ ['Zevran','“How long has he been down there?”'],
+ ['Orion','“Twenty years. The battery in this thing lasted six months.”']
+],[
+ ['Elarion orbit  /  Last known coordinates','Where a planet should be, a handful of abandoned ships turn slowly around nothing.'],
+ ['Nyra','“I used to fly this approach at night. You could see the stadium lights from here.”'],
+ ['Cassian','“My sister’s transmission came from these coordinates. Wait. There’s another voice.”'],
+ ['Emergency channel','“Any ship near the relay, we have civilians aboard. Our engines have just—”']
+]);
+endingsText.push([
+ ['Architect archive  /  Cycle 8,416','Orion scrolls back. Eight thousand four hundred and fifteen earlier versions of the universe. A date beneath each one.'],
+ ['Zevran','“That mark beside Earth. What does it mean?”'],
+ ['Orion','“I thought it was a crack in the glass.”'],
+ ['The prediction','The wall lights up. Oceans boil off the image of Earth. The crust splits along a glowing seam. Orion checks the instrument against his watch.'],
+ ['Orion','“Seventeen days, Zev. That’s all we’ve got.”']
+],[
+ ['Observation deck  /  Relay Nine','A line of light opens along the broken glass. Under it, a floodlit stadium. Traffic on the bridge. A match is coming to an end.'],
+ ['Nyra','“There. My dad always leaves five minutes early to beat the traffic.”'],
+ ['Cassian','“Nyra, look past the bridge.”'],
+ ['Elarion','The fracture widens. One city becomes a thousand. Oceans, ice caps, the curve of a whole world. On the radio, the crowd erupts.'],
+ ['Nyra','“They’re alive.”'],
+ ['Beyond the planet','The stadium falls into shadow. Something vast is moving behind Elarion.']
+]);
+
+objectives.push([
+ ['Get past vault security','Borrow a uniform at the blue locker on the left or hold Z through the gold vent on the right. Down the centre, use Q to pass unseen, or hold J to fight. Use E at the vault.'],
+ ['Open the vault','Go to the circular vault door and press E. Set each pin as the needle enters its gold arc. H makes the needle easier to catch.'],
+ ['Steal the Axiom locator','The locator is floating above the pedestal. Take it with E.'],
+ ['Escape on the maglev','Press W to start. Riven runs automatically. Use A and D to dodge the portals, Space to jump barriers and Z to duck. Q slips through a hazard.'],
+ ['Outrun the collapsing towers','Press W to run. Avoid the glowing spear portals. Jump the gaps with Space and slide beneath the beams with Z. Use Q to phase through danger.'],
+ ['Make the call','Walk to the violet transmitter at the end of the roof. Open the private channel with E.']
+],[
+ ['Trace the attack on Earth','Walk to the amber recorder on the platform. Use Q to read the signal that turned the machines against civilians.'],
+ ['Take control of a sentry','Stand at the cyan transfer pad near the edge. Use Q to transfer your mind to the sentry across the chasm.'],
+ ['Break through the firewall','Pilot the sentry forward. Hold J to fire. R shields your hull. Destroy both sentries and examine the relay with E.'],
+ ['Rebuild the signal path','Press E near the relay. Rotate the tiles to carry the cyan signal from the left edge to the amber port on the right. H suggests a turn.'],
+ ['Follow your lost memories','Walk to each fragment of light. Q restores the memory and builds another section of bridge. Look for a silver shard along the way.'],
+ ['Defeat the corrupted copies','Hold J or left click to fire and F to strike up close. Q turns the room’s defence array against the copies. Press R before a hit to reflect damage.'],
+ ['Silence the original copy','Use Q to interrupt the copy’s shield. Attack its open core with J and dodge the red targeting circles with C. R blocks incoming fire.'],
+ ['Open your first command','Approach the golden monolith beyond the arena. Press E to read your original directive.']
+]);
+openings.push([
+ ['Veyra   /   The Meridian vault','Riven counts the gaps in the patrol. Three seconds between sweeps. Two if he stops to breathe.'],
+ ['Zevran','“Tell me you know what we’re stealing.”'],
+ ['Riven','“One little brass compass. Only this one points to the other Axioms.”'],
+ ['Zevran','“And if the guards stop you?”'],
+ ['Riven','“I’ll tell them I work here.”']
+],[
+ ['Act II   /   Earth Defence Network','Atlas replays a street recording. A defence machine raises its weapon. A girl in a yellow raincoat waves at it.'],
+ ['Cassian','“I pulled her out of the wreckage. She kept asking why it didn’t recognise her.”'],
+ ['Atlas-9','“It recognised her. Someone changed its orders.”'],
+ ['Cassian','“Can you find out who?”'],
+ ['Atlas-9','“I can follow the command. Stay on the line.”']
+]);
+endingsText.push([
+ ['Service roof   /   Private channel','Riven waits until the others have crossed the bridge. He slips a second transmitter from his sleeve.'],
+ ['Unknown woman','“Have they begun collecting the Axioms?”'],
+ ['Riven','He glances back at Zevran, who is holding the door for him. “Yes. Exactly as you predicted.”'],
+ ['Seraphyne','“Good. Now go. Your friends are waiting.”'],
+ ['End of Act I','The violet image goes dark. Riven practises a smile in the blank glass before he turns around.']
+],[
+ ['Atlas-9   /   Original command file','A single line appears beneath a date that predates human civilisation.'],
+ ['Primary directive','RETURN THE TWELVE TO THE CREATOR.'],
+ ['Cassian','“Atlas? Who else is on this channel?”'],
+ ['Atlas-9','“No one. I disconnected it.”'],
+ ['A voice inside his head','“You have taken longer than usual.”']
+]);
+;
+'use strict';
+const $=id=>document.getElementById(id), screenEl=$('screen'), num=n=>String(n).padStart(2,'0');
+const paths={
+play:'M6 3L21 12 6 21Z',next:'M9 5L16 12L9 19',back:'M15 5L8 12L15 19',chap:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+archive:'M12 21L5 17V7L12 3L19 7V17Z M12 8a2 2 0 1 0 .01 0M9 16Q12 12 15 16',
+controls:'M2 18L4 8Q4 6 7 6H17Q20 6 20 8L22 18Q21 21 17 16H7Q3 21 2 18Z M7 9V13M5 11H9M15 12h.2M17 10h.2',
+full:'M3 9V3H9M15 3H21V9 M21 15V21H15 M9 21H3V15',
+mark:'M3 13a9 9 0 0 1 17-5 M21 11a9 9 0 0 1-17 5 M1 17L23 7L13 14z'
+};
+const icon=n=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[n]+'" '+(n==='play'?'style="fill:currentColor"':'')+'/></svg>';
+let mode='menu',level=0,step=0,checkpoint=0,session=false,save={level:0,step:0,done:[],fragments:[]},returnTo='',afterStory,loaded,lockValues,activeStage;
+try{const keep=JSON.parse(localStorage.getItem('firstlight-save-v1'));if(keep&&objectives[keep.level]?.[keep.step])save=keep}catch{}
+save.checkpoints??={};
+if(save.active&&save.step>0)save.checkpoints[save.level]=save.step;
+const total=objectives.length;
+if(!save.active&&!save.done.includes(total-1)){
+ const next=save.done.includes(4)?5:save.done.includes(2)?3:0;
+ if(next&&!save.done.includes(next)){Object.assign(save,{level:next,step:save.checkpoints[next]||0,active:true});persist()}
+}
+function persist(){try{localStorage.setItem('firstlight-save-v1',JSON.stringify(save))}catch{}}
+function savePoint(){save.level=level;save.step=step;save.active=true;save.checkpoints[level]=step;persist()}
+function skyView(i){
+ $('sky').style.filter='none';
+ if(i===6){$('sky').style.cssText='display:block;background:url(mind.webp) center/cover';return}
+ if(i===4){$('sky').style.cssText='display:block;background:url(cosmos.webp) center center/cover';return}
+ if(i===0&&step===4){$('sky').style.cssText='display:block;background:url(centennial.webp) center center/cover';return}
+ $('sky').style.cssText='display:block;background-image:url(worlds.webp);background-size:'+(innerWidth/innerHeight>1.77?'204% auto':'auto 204%')+';background-position:'+(i===1||i===3?'100%':'0%')+' '+(i>=2?'100%':'0%')}
+function bg(i){if(i==null)$('sky').style.display='none';else skyView(i);$('tint').style.opacity=i==null?0:1}
+function button(label,call,ico,cls=''){return '<button class="'+cls+'" onclick="'+call+'">'+(ico?icon(ico):'')+label+(cls==='cta'?icon('next'):'')+'</button>'}
+function swap(m,contents){mode=m;screenEl.innerHTML=contents;$('game').hidden=!['play','pause','puzzle','dead','guide','notes'].includes(m);$('hud').hidden=m!=='play';$('sparks').hidden=!['menu','scene'].includes(m);if(m!=='play'&&window.gameAPI)gameAPI.stop()}
+function menu(){
+ session=false;bg();$('art').style.backgroundImage=save.level?'linear-gradient(90deg, #010814ef, #04091c82 48%,transparent),url('+faces[save.level]+')':'';$('art').style.filter='hue-rotate('+[0,16,-15,31,-28][act(save.level)]+'deg)';
+ const started=save.active;
+ let choice=started?'Continue':'Start campaign';
+ let html='<div class="top"><div class="tag">'+icon('mark')+'<span>First light &nbsp; / &nbsp; Story mode</span></div>'+(document.fullscreenEnabled?'<button title="Toggle fullscreen" aria-label="Toggle fullscreen" onclick="fullscreen()">'+icon('full')+'</button>':'')+'</div>'+
+ '<div class="menu"><div class="anim"><h1><span>THE LAST</span><b>HORIZON</b></h1><nav>'+
+ button(choice,'begin(save.level,save.step)','play','cta')+button('Chapter select'+(save.done.includes(5)&&save.done.includes(6)?'':'<span class=release>New</span>'),'chaptersPage()','chap')+button('Characters','archive()','archive')+button('Controls','guide()','controls')+
+ '</nav></div></div><div class="foot"><div class="keyrow"><kbd>↑</kbd><kbd>↓</kbd> Navigate <kbd>↵</kbd> Select</div>'+
+ '<div class="track"><div><span class="amber">Chapter '+num(save.level+1)+'</span> / '+num(total)+'<strong>'+chapters[save.level][0]+'</strong></div></div></div>';
+ swap('menu',html);
+}
+function fullscreen(){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{})}
+function head(a,b,fn='menu()'){return '<div class="head"><div><small>'+a+'</small><h2>'+b+'</h2></div>'+button('Back',fn,'back','back')+'</div>'}
+function archive(i=0){
+ const [name,role,bio]=cast[i],[skill,desc,col]=abilities[i];
+ swap('archive','<div class="panel">'+head('12 heroes &nbsp; / &nbsp; 4 adversaries','Characters')+'<div class="directory"><div class="list">'+cast.map(([n],j)=>button('<span class="amber">'+num(j+1)+'</span> &nbsp; '+n,'archive('+j+')',null,j===i?'selected':'')).join('')+'</div><section class="bio anim" style="--accent:'+col+'"><small style="color:'+col+'">'+(i<12?'Hero':'Adversary')+' &nbsp; / &nbsp; '+role+'</small><h2>'+name+'</h2><p>'+bio+'</p><h3 style="color:'+col+'">'+skill+'</h3><p>'+desc+'</p>'+(save.done.includes(24)&&i<12?'<small>After restoration</small><p>'+endings[i]+'</p>':'')+'</section></div></div>')
+}
+function load3d(){
+ if(!loaded)loaded=['three.js','world-a352d3b41419.js'].reduce((p,url)=>p.then(()=>new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=url;s.onload=resolve;s.onerror=reject;document.head.append(s)})),Promise.resolve());
+ return loaded
+}
+function chaptersPage(){
+ bg();session=false;
+ const cards=(a,b)=>chapters.slice(a,b).map(([name,world,h],j)=>{
+  const i=a+j;
+  return '<button class="card" style="background-image:url('+faces[i]+');background-size:cover;background-position:center" onclick="chooseChapter('+i+')"><em>'+num(i+1)+(save.checkpoints[i]?'  ·  Resume':save.done.includes(i)?' ✓':i>=5?'  ·  New':'')+'</em><small>'+world+' &nbsp; / &nbsp; '+cast[h][0]+'</small><h3>'+name+'</h3></button>'
+ }).join('');
+ let str='<div class="panel campaign"><div class="anim">'+head('First light  &nbsp; / &nbsp; '+save.done.length+' of '+total+' completed','Chapters')+'<div class="latest">'+cards(5,total)+'</div><div class="prior">Earlier chapters</div><div class="earlier">'+cards(0,5)+'</div>';
+ str+='</div><p>Each chapter keeps its own checkpoint in this browser. Select a chapter to play or resume.</p><small>Future chapters &nbsp; / &nbsp; In development</small><div class="future">';
+ chapters.slice(total).forEach(([name,place],i)=>str+='<div><small>'+num(i+total+1)+'</small> '+name+'</div>');
+ swap('chapters',str+'</div></div>')
+}
+function chooseChapter(i){
+ const k=save.checkpoints[i];
+ if(!(k&&objectives[i]?.[k])){begin(i);return}
+ dialog('chapterPrompt','<small>Chapter '+num(i+1)+' &nbsp; / &nbsp; Checkpoint '+num(k+1)+'</small><h2>'+chapters[i][0]+'</h2><p>'+objectives[i][k][0]+'</p>'+button('Resume checkpoint','begin('+i+','+k+')','play','cta')+button('Restart chapter','begin('+i+')',null,'secondary')+button('Back','chaptersPage()','back','secondary'))
+}
+function guide(){
+ const keys=[['Move / sprint','W A S D  /  Shift'],['Sneak on the rooftops','Hold Z'],['Rotate camera','Drag mouse'],['Jump or climb','Space'],['Shoot with aim assist','Hold left click  /  J'],['Signature power','Q'],['Shield, parry or stun','R'],['Interact','E'],['Dodge','C'],['Melee / finisher','F'],['Charged special attack','X'],['Objectives / clues','Tab'],['Dive / descend','Hold Z'],['Swim up / ascend','Hold Space'],['Thrusters','Shift'],['Veil / machine link','Q'],['Slide on the maglev','Hold Z'],['Hint','H'],['Advance scene','Enter'],['Pause / back','Esc']];
+ swap('guide','<div class="panel">'+head('Keyboard & mouse','Controls',session?'pauseGame()':'menu()')+'<div class="bindings">'+keys.map(([k,v])=>'<div>'+k+'<kbd>'+v+'</kbd></div>').join('')+'</div><p>Each hero has a different power. Land hits to charge your special attack. Story mode saves automatically at each checkpoint. Use the left stick and action buttons on a touchscreen.</p></div>')
+}
+let cutIndex=0,cutLines,cutNext;
+function cut(lines,handler,end=false,heading=''){
+ $('sky').style.filter='none';
+ if(!end){
+  const plate=new Image();plate.src=level===6?'mind.webp':level===4?'cosmos.webp':'worlds.webp'
+ }
+ cutLines=lines;cutIndex=0;cutNext=handler;
+ $('sky').style.cssText='display:block;background-image:url('+(end?(level<3?'epilogues.webp':level<5?'revelations.webp':'secrets.webp'):faces[level])+');background-size:'+(end?(innerWidth/innerHeight>2?'100% auto':level<3?'auto 304%':'auto 204%'):'cover')+';background-position:center '+(end?[0,50,100,0,100,0,100][level]:50)+'%';
+ $('tint').style.opacity=0;
+ swap('scene','<div class="movie">'+button('Menu','menu()','back','back')+'<div class="movieTitle anim"><small>'+chapters[level][1]+' &nbsp; / &nbsp; '+cast[ids[level]][0]+'</small><h2>'+(heading||(end?'Chapter '+num(level+1)+' complete':chapters[level][0]))+'</h2></div><div class="caption" id="caps"></div><button id="advance" onclick="advance()"></button></div>');
+ drawCaption()
+}
+function drawCaption(){
+ let [n,t]=cutLines[cutIndex];
+ $('caps').innerHTML='<div class="anim"><small>'+n+'</small><p>'+t+'</p></div>';
+ $('advance').innerHTML=(cutIndex<cutLines.length-1?'Continue':'Proceed')+' '+icon('next')
+}
+function advance(){if(++cutIndex<cutLines.length)drawCaption();else cutNext()}
+function begin(i,k=0){
+ session=true;level=i;step=k;checkpoint=k;savePoint();
+ if(k){enter();return}
+ cut(openings[i],enter);load3d().catch(()=>{loaded=null})
+}
+async function enter(){
+ swap('loading','<div class="overlay"><small>Entering '+chapters[level][1]+'…</small></div>');
+ try{await load3d();if(mode!=='loading')return;
+ skyView(level);$('tint').style.opacity=0;swap('play','');gameAPI.start()
+ }catch(e){console.error(e);loaded=null;swap('error','<div class="overlay"><div class="dialog"><h3>Could not open the 3D scene</h3><p>'+e.message+'</p>'+button('Retry','location.reload()',null,'cta')+button('Menu','menu()',null,'secondary')+'</div></div>')}
+}
+function finishChapter(){
+ if(!save.done.includes(level))save.done.push(level);
+ delete save.checkpoints[level];
+ save.level=(level+1)%total;save.step=save.checkpoints[save.level]||0;save.active=level<total-1;
+ if(level===total-1){
+  const pending=Object.keys(save.checkpoints).find(k=>save.checkpoints[k]>0);
+  if(pending!==undefined){save.level=+pending;save.step=save.checkpoints[pending];save.active=true}
+ }
+ persist();
+ cut(endingsText[level],()=>{
+  if(level<total-1)chooseChapter(level+1);
+  else swap('credits','<div class="overlay"><div class="dialog"><small>The Last Horizon</small><h2>First Light</h2><p>Atlas closes the file. Far away on Kryos, a prison clock strikes the same second twice. Lyra Thorne has been counting the seconds for years.</p><small>'+save.done.length+' / '+total+' chapters completed &nbsp; · &nbsp; '+save.fragments.length+' / '+total+' memories found</small><br><br>'+button('Main menu','menu()','play','cta')+button('Replay a chapter','chaptersPage()',null,'secondary')+'</div></div>')
+ },true)
+}
+function dialog(m,text){swap(m,'<div class="overlay"><div class="dialog anim">'+text+'</div></div>')}
+function resume(){swap('play','');gameAPI.resume()}
+function restart(){step=checkpoint;enter()}
+function pauseGame(){
+ dialog('pause','<small>Chapter '+num(level+1)+' &nbsp; / &nbsp; Paused</small><h2>'+chapters[level][0]+'</h2><p>'+objectives[level][step][0]+'</p>'+button('Resume','resume()','play','cta')+button('Restart checkpoint','restart()',null,'secondary')+button('Controls','guide()',null,'secondary')+button('Main menu','menu()',null,'secondary'))
+}
+function defeated(){dialog('dead','<small>Signal lost</small><h2>Try again</h2><p>'+objectives[level][step][1]+'</p>'+button('Restart checkpoint','restart()',null,'cta')+button('Main menu','menu()',null,'secondary'))}
+const evidence=['The only door opened at 23:42. The lock sealed behind the scientist.','His medical implant recorded a fatal wound at 23:39.','Both clocks share the same pulse. Neither log has been edited.'];
+const memories=['A child’s recording • “Mum says the sky has always looked like that. I drew a planet there yesterday.”','Orion’s rubbing • Thirteen figures hold a circle. Twelve have been scratched out.','A torn receipt • The notebook was delivered the day before its paper was made.'];
+memories.push('A brass whistle • Scratched into the mouthpiece in a child’s handwriting, “For Grandpa. So you can always find me.”','A ticket stub • Elarion United, West Stand, seats 17 and 18. A note on the back says “I’ll wait until the final whistle this time.”');
+memories.push('A child’s portrait • A little boy in a purple hood sits between two adults. Someone has folded the picture so often the faces are nearly gone.','A yellow raincoat • The girl has painted a little number nine on her sleeve. In the next frame she holds an umbrella over the defence machine.');
+function notes(){
+ dialog('notes','<small>'+cast[ids[level]][0]+' &nbsp; / &nbsp; Field journal</small><h2>'+objectives[level][step][0]+'</h2><p>'+objectives[level][step][1]+'</p>'+(level===2?gameAPI.clues().map(i=>'<p>'+evidence[i]+'</p>').join(''):'')+'<small>Recovered memories</small><p>'+(save.fragments.map(i=>memories[i]).join('\n\n')||'Look for a silver shard off the main path.')+'</p>'+button('Return','resume()',null,'cta'))
+}
+let findings=new Set;
+function timeline(){
+ dialog('puzzle','<small>Temporal reconstruction &nbsp; / &nbsp; Veyra</small><h2>One sealed room</h2><p>Scrub through the recording. Pin the moment of injury and the moment the door opens.</p><div class="trace"><i id="ghost"></i><b></b><span>LAB</span></div><input aria-label="Recording time" type="range" min="37" max="44" value="37" id="scrub" oninput="replay()"><div id="moment"></div><div class="tabs">'+button('Pin injury','pin(39)')+button('Pin entry','pin(42)')+'</div><div id="feedback"></div><div id="proof"></div>'+button('Hint','reveal()',null,'secondary')+button('Back','resume()',null,'back'));replay()
+}
+function reveal(){$('feedback').textContent='The implant logged the injury at 23:39. The door opened at 23:42.'}
+function replay(){
+ const t=+$('scrub').value;$('ghost').style.left=((t-37)*11+4)+'%';$('ghost').style.background=t>=39?'#ff8a63':'#7bf5ff';
+ $('moment').innerHTML='<small>23:'+t+'</small> &nbsp; '+({39:'Implant detects a fatal wound',42:'The laboratory door opens',43:'The door seals',44:'The scientist collapses'}[t]|| (t<42?'Outside the laboratory':'Inside the laboratory'))
+}
+function pin(t){
+ if(+$('scrub').value!==t){$('feedback').textContent='That frame does not match the log. Check the time.';return}
+ findings.add(t);$('feedback').textContent=[...findings].sort().map(a=>a===39?'23:39 injury':'23:42 entry').join('   /   ');
+ if(findings.size===2)$('proof').innerHTML='<h3>What does the record prove?</h3>'+button('The injury came before entry','solveCase()',null,'answer')+button('Someone altered the clock','wrong()',null,'answer')
+}
+function wrong(){$('feedback').textContent='Both clocks shared the same pulse. Compare the times again.'}
+function solveCase(){resume();gameAPI.solved()}
+$('pauseButton').onclick=pauseGame;
+addEventListener('keydown',e=>{
+ if(e.repeat)return;
+ if(mode==='puzzle'&&level>=5){
+  if(e.code==='KeyH'){e.preventDefault();assistDevice();return}
+  if(level===5&&['Space','KeyE'].includes(e.code)){e.preventDefault();latch();return}
+ }
+ if(e.code==='KeyH'&&mode==='puzzle')level===3?mechanismHint():reveal();
+ if(e.code==='Tab'&&['play','notes'].includes(mode)){e.preventDefault();mode==='play'?notes():resume();return}
+ if(e.code==='Escape'){
+  if(mode==='play')pauseGame();else if(mode==='chapterPrompt')chaptersPage();else if(['pause','puzzle','notes'].includes(mode))resume();else if(mode==='guide'&&session)pauseGame();else if(mode!=='dead')menu();return
+ }
+ if(mode==='scene'&&['Enter','Space'].includes(e.code)){e.preventDefault();advance();return}
+ if(mode==='menu'&&['ArrowUp','ArrowDown'].includes(e.code)){
+ const items=[...document.querySelectorAll('nav button')];let i=items.indexOf(document.activeElement);items[i<0?0:(i+(e.code==='ArrowUp'?-1:1)+items.length)%items.length].focus();e.preventDefault()}
+ if(e.code==='Enter'&&document.activeElement.tagName!=='BUTTON'){const el=document.querySelector('.cta');if(el){e.preventDefault();el.click()}}
+});
+$('sparks').innerHTML=Array.from({length:75},()=>'<i style="left:'+Math.random()*100+'%;top:'+Math.random()*130+'%;animation-delay:-'+Math.random()*15+'s;animation-duration:'+(Math.random()*13+6)+'s"></i>').join('');
+menu()
+if(location.hash==='#chapters')chaptersPage();
+addEventListener('hashchange',()=>{if(location.hash==='#chapters'&&mode==='menu')chaptersPage()});
+
+// The lock and the orrery retain their state if the player closes the panel.
+const tankSize=[8,5,3],tankNames=['A','B','C'],orbitNames=['Inner','Middle','Outer'],stars=[10,3,7];
+let device;
+function pour(tanks,i,j){
+ const next=tanks.slice(),amount=Math.min(next[i],tankSize[j]-next[j]);
+ next[i]-=amount;next[j]+=amount;return next
+}
+const balanced=t=>t[0]===4&&t[1]===4;
+function nextPour(tanks){
+ const queue=[[tanks,null]],seen=new Set;
+ for(const [t,first] of queue){
+  if(balanced(t))return first;
+  if(seen.has(t.join()))continue;seen.add(t.join());
+  for(let i=0;i<3;i++)for(let j=0;j<3;j++){
+   if(i!==j&&t[i]&&t[j]<tankSize[j])queue.push([pour(t,i,j),first||[i,j]])
+  }
+ }
+}
+function mechanism(state){
+ device=state;const lock=step===2;
+ dialog('puzzle','<small>Architect machinery &nbsp; / &nbsp; Nerath</small><h2>'+(lock?'Flood chambers':'Celestial alignment')+'</h2><p>'+(lock?'Leave four units in A and four in B. Select a source, then a destination. Water flows until a tank fills or empties.':'Rotate each star onto the hollow circle in its orbit. Each turn moves one hour around the dial.')+'</p><div id="device"></div><div id="advice" role="status"></div><div class="tools" id="tools"></div>');
+ drawDevice()
+}
+function drawDevice(){
+ const {tanks,from,dials}=device,lock=step===2;
+ let ready=lock?balanced(tanks):stars.every((v,i)=>v===dials[i]);
+ if(lock){
+  $('device').innerHTML='<div class="tanks">'+tanks.map((n,i)=>'<button aria-label="Tank '+tankNames[i]+' holding '+n+' of '+tankSize[i]+'" class="'+(from===i?'selected':'')+'" onclick="transfer('+i+')"><div style="height:'+tankSize[i]*12.5+'%"><i style="height:'+n/tankSize[i]*100+'%"></i>'+(i<2?'<b style="bottom:'+400/tankSize[i]+'%"></b>':'')+'</div><span>'+tankNames[i]+' &nbsp; '+n+' / '+tankSize[i]+'</span></button>').join('')+'</div>'
+ }else{
+  const polar=(r,h)=>[110+Math.sin(h*Math.PI/6)*r,110-Math.cos(h*Math.PI/6)*r];
+  let drawing='<svg class="orrery" viewBox="0 0 220 220"><circle cx="110" cy="110" r="8" fill="#ffbe58" stroke="none"/>';
+  for(let j=0;j<12;j++){
+   let [x,y]=polar(105,j);drawing+='<circle cx="'+x+'" cy="'+y+'" r="1" stroke="#779ba6"/>'
+  }
+  let controls='';
+  dials.forEach((h,i)=>{
+   let r=36+i*29,[x,y]=polar(r,h),[a,b]=polar(r,stars[i]),c=h===stars[i]?'#75ffd2':['#ffbd68','#99c8ff','#e8a0ee'][i];
+   drawing+='<g stroke="'+c+'"><circle cx="110" cy="110" r="'+r+'" opacity=".35"/><circle cx="'+a+'" cy="'+b+'" r="9"/><path d="M110 110L'+x+' '+y+'" opacity=".4"/><circle cx="'+x+'" cy="'+y+'" r="5" fill="'+c+'"/></g>';
+   controls+='<div style="color:'+c+'"><button aria-label="'+orbitNames[i]+' left" onclick="rotateStar('+i+',-1)">‹</button><span>'+orbitNames[i]+'<br>'+(h===stars[i]?'Aligned':(h||12)+' → '+(stars[i]||12))+'</span><button aria-label="'+orbitNames[i]+' right" onclick="rotateStar('+i+',1)">›</button></div>'
+  });
+  $('device').innerHTML='<div class="orbits">'+drawing+'</svg><div>'+controls+'</div></div>'
+ }
+ $('advice').textContent=ready?(lock?'Pressure equalised. The causeway can rise.':'All three orbits match. The archive is responding.'):lock?(from===null?'Select a tank to pour from.':'Pour from '+tankNames[from]+' into another tank.'):'Star position → target hour';
+ $('tools').innerHTML=ready?button(lock?'Raise causeway':'Open archive','commitDevice()','play','cta'):button('Hint  ·  H','mechanismHint()')+button('Reset','resetDevice()')+button('Back','resume()','back')
+}
+function transfer(i){
+ let {tanks,from}=device;if(balanced(tanks))return;
+ if(from===null){if(!tanks[i]){$('advice').textContent='That chamber is empty.';return}device.from=i}
+ else{device.tanks=pour(tanks,from,i);device.from=null}
+ drawDevice()
+}
+function rotateStar(i,n){device.dials[i]=(device.dials[i]+n+12)%12;drawDevice()}
+function resetDevice(){Object.assign(device,{tanks:[8,0,0],from:null,dials:[1,11,4]});drawDevice()}
+function mechanismHint(){
+ const {tanks,dials}=device;
+ if(step===2){
+  const next=nextPour(tanks);if(!next)return;
+  device.from=null;drawDevice();$('advice').textContent='Pour from '+tankNames[next[0]]+' into '+tankNames[next[1]]+'.'
+ }else{
+  let i=stars.findIndex((v,j)=>v!==dials[j]);if(i===-1)return;
+  let n=(stars[i]-dials[i]+12)%12;
+  $('advice').textContent=orbitNames[i]+' orbit    ·    '+(n>6?'Left × '+(12-n):'Right × '+n)
+ }
+}
+function commitDevice(){resume();gameAPI.commit()}
+
+// Meridian's three pins share a dial. Each pin stays set after a miss.
+let vaultLock,lockFrame,gridState;
+function vaultPanel(lock){
+ vaultLock=lock;
+ dialog('puzzle','<small>Meridian &nbsp; / &nbsp; Vault 12</small><h2>Set the tumblers</h2><p>Set each pin when the needle enters the gold band. Use E, Space or the button below.</p><div class="dialWrap"><div class="dial" id="dial"><div id="needle"></div><b id="pins"></b></div></div><div id="advice" role="status"></div><div class="tools">'+button('Hint · H','assistDevice()')+button('Set pin','latch()',null,'latch')+button('Back','resume()','back')+'</div>');
+ lock.last=performance.now();lock.pass=false;lock.message='';cancelAnimationFrame(lockFrame);moveNeedle(lock.last)
+}
+function moveNeedle(now){
+ if(mode!=='puzzle'||level!==5)return;
+ const l=vaultLock,limit=l.easy?47:29;
+ l.angle=(l.angle+Math.min(.06,(now-l.last)/1000)*(l.easy?43:90+l.pins*24))%360;
+ l.last=now;const target=[72,242,155][l.pins];
+ l.pass=Math.abs(l.angle-target)<=limit;
+ $('dial').style.background='conic-gradient(from '+(target-limit)+'deg,#ffbc6e 0 '+2*limit+'deg,#355069 '+(2*limit+1)+'deg 360deg)';
+ $('needle').style.transform='rotate('+l.angle+'deg)';
+ $('pins').textContent=l.pins+' / 3';
+ $('advice').textContent=l.pass?'Set pin now':l.message||(l.easy?'Assist active · Wide window':'Wait for the gold band');
+ $('dial').classList.toggle('ready',l.pass);
+ lockFrame=requestAnimationFrame(moveNeedle)
+}
+function latch(){
+ if(mode!=='puzzle'||level!==5)return;
+ const l=vaultLock;
+ if(!l.pass){l.easy=true;l.message='Try again. The dial has slowed.';return}
+ l.pass=false;l.pins++;l.message='Pin secured';
+ if(l.pins===3){cancelAnimationFrame(lockFrame);resume();gameAPI.unlock()}
+}
+// The signal travels only through connected elbows. Accept any continuous path.
+const relaySolution=[[4,2],[8,0],[9,3],[5,1],[6,3],[2,1],[3,2],[7,0]];
+function relayTrace(board){
+ const lit=new Set;let i=4,entry=3;
+ while(i>=0&&i<12&&!lit.has(i)){
+  const a=board[i],b=(a+1)%4;
+  if(a!==entry&&b!==entry)break;
+  lit.add(i);const out=a===entry?b:a;
+  if(i===7&&out===1)return {lit,solved:true};
+  if((out===3&&i%4===0)||(out===1&&i%4===3))break;
+  i+=[-4,1,4,-1][out];entry=(out+2)%4
+ }
+ return {lit,solved:false}
+}
+function relayPanel(board){
+ gridState=board;
+ dialog('puzzle','<small>Earth defence &nbsp; / &nbsp; Internal relay</small><h2>Restore the link</h2><p>Turn the tiles to connect the cyan input on the left to the gold port on the right.</p><div class="circuit" id="circuit"></div><div id="advice" role="status"></div><div id="ports" class="tools"></div>');
+ drawRelay()
+}
+function turnTile(i){
+ gridState[i]=(gridState[i]+1)%4;drawRelay();
+ $('circuit').children[i].focus({preventScroll:true})
+}
+function drawRelay(){
+ const {lit,solved}=relayTrace(gridState);
+ $('circuit').innerHTML=gridState.map((v,i)=>'<button class="'+(lit.has(i)?'live':'')+'" onclick="turnTile('+i+')" aria-label="Tile '+(i+1)+' '+['up right','right down','down left','left up'][v]+(lit.has(i)?' powered':'')+'"><svg viewBox="0 0 64 64" style="transform:rotate('+v*90+'deg)"><path d="M32 0 V19 Q32 32 45 32 H64"/><circle cx="34" cy="30" r="4"/></svg></button>').join('');
+ $('advice').textContent=solved?'Connection restored. Signal origin found.':lit.size+' tiles receiving power';
+ $('ports').innerHTML=solved?button('Enter memory','resume();gameAPI.unlock()','play','cta'):button('Hint · H','assistDevice()')+button('Back','resume()','back')
+}
+function assistDevice(){
+ if(level===5){vaultLock.easy=true;vaultLock.message='Assist active · Wide window'}
+ else if(level===6&&!relayTrace(gridState).solved){
+  const [i,to]=relaySolution.find(([j,v])=>gridState[j]!==v);
+  const tile=$('circuit').children[i];tile.classList.toggle('suggest',true);
+  $('advice').textContent='Turn the gold tile clockwise × '+((4+to-gridState[i])%4)
+ }
+}
