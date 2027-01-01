@@ -1,43 +1,252 @@
-# The Last Horizon | Complete Campaign
+# 🌌 The Last Horizon
 
-This export contains the 25-chapter single-player browser game, including the editable source, art, audio, fonts, Three.js, build script and engine tests. It matches the game files published from commit e89a9cd93771080ea80a9d9b08579a65091d31a6. This guide and the local preview server are included for convenience.
+> When a dying universe faces a god who controls fate, twelve heroes must unite their unique powers to save existence and create an unwritten future.
 
-## Run the game
+![Game](https://img.shields.io/badge/Game-Sci--Fi%20Adventure-blue)
+![Status](https://img.shields.io/badge/Status-Playable-success)
+![Chapters](https://img.shields.io/badge/Chapters-25-orange)
+![Platform](https://img.shields.io/badge/Platform-Web%20Browser-purple)
+![Mode](https://img.shields.io/badge/Mode-Single%20Player-red)
 
-1. Extract the ZIP. Open the extracted The_Last_Horizon folder in VS Code or a terminal. You should see this README beside serve.mjs.
-2. With Node.js installed, run `node serve.mjs`. No npm packages or build step are needed to play the included version.
-3. Open [http://127.0.0.1:8080/](http://127.0.0.1:8080/) in a WebGL-capable browser. Choose Start campaign or use Chapter select. The Controls menu lists the keys. Press H for a hint and Esc to pause.
-4. Press Ctrl+C in the terminal to stop the server.
+## 🎮 Play the Game
 
-If port 8080 is busy, run `node serve.mjs 8081` and use the address it prints. With Python 3 instead, run `python -m http.server 8080 --bind 127.0.0.1 --directory dist` from the same folder. On Windows you can substitute `py` for `python`.
+### [▶ CLICK HERE TO PLAY THE LAST HORIZON](https://the-last-horizon-first-light.jocosealpaca32768.chatgpt.site/?campaign=complete)
 
-Saves belong to the browser profile and site address, including the port. Your hosted game and this local copy have independent saves. Reuse the same local address to resume.
+**No installation. No login. Completely free.**
 
-## Edit the game
+[![The Last Horizon](The_Last_Horizon/dist/horizon.webp)](https://the-last-horizon-first-light.jocosealpaca32768.chatgpt.site/?campaign=complete)
 
-The editable game code lives in dist alongside the built browser files.
+---
 
-| File | What to edit |
-| --- | --- |
-| dist/engine.js | 3D scenes, movement, combat, powers, camera and mission logic |
-| dist/story.js | Chapter objectives, hints, dialogue and abilities |
-| dist/lore.js | Character biographies and story data |
-| dist/ui.js | Menus, checkpoints, controls, puzzles and presentation |
-| dist/style.css | Typography, layout, HUD and responsive styling |
-| dist/index.html | Page structure and game containers |
-| dist/three.js | Bundled Three.js rendering library |
-| dist/*.webp, *.mp3, *.woff2 | Images, audio and fonts |
+## 📖 About the Game
 
-After editing the source, run `node release.mjs` in the project folder and reload the browser. You can do this in a second terminal while the preview server is running. If you change an image or audio file and still see the old version, hard refresh the page.
+**The Last Horizon** is a 3D cinematic science-fiction action-adventure game that follows twelve extraordinary heroes across a universe on the brink of destruction.
 
-The build creates files named campaign-<hash>.js, world-<hash>.js and horizon-<hash>.css. Edit the source files in the table instead of these generated copies. The build also updates the numbered HTML pages for older bookmarks. Earlier generated bundles are included to match the published game and keep cached links working.
+Six years after his sister disappeared, Cassian Vale hears her voice on a broken radio. She has one request.
 
-## Check changes
+> “Whatever you do, don't let them bring us back.”
 
-Run `node check-release.cjs` from the project folder. This runs automated checks for progression, saves, encounters and all 230 checkpoints with a simulated renderer. Check graphics, sound and input in the browser as well. The included scripts were tested with Node.js 24.
+Meanwhile, detective Elara Voss discovers notes written in her own handwriting, dated centuries into the future. Across distant ruins, ancient machines recognise Zevran Kael by a name he has never heard before.
 
-To host your own copy, publish the contents of dist as a static website. The local preview server is for your own computer. Repository history and hosting account settings are excluded from this export.
+Three interconnected mysteries. Twelve extraordinary heroes. Four powerful adversaries. One final battle that determines the fate of existence.
 
-## Bundled libraries and fonts
+---
 
-See dist/LICENSE.txt for Three.js and the separate license files in dist for Barlow, Orbitron and Rajdhani.
+## ✨ Features
+
+- 🌍 25 playable story-driven chapters
+- 🦸 12 playable heroes with unique superpowers
+- 👿 4 powerful antagonists
+- 🎬 Cinematic storytelling and dynamic camera angles
+- ⚔️ Combat mechanics and boss battles
+- 🧩 Environmental puzzles and investigations
+- 🚀 Space exploration and spacecraft combat
+- ⏳ Time manipulation and alternate realities
+- 💾 230 automatic checkpoints
+- 🎵 Background music and sound effects
+- 📚 Character encyclopedia
+- 🏆 Seven-phase final battle
+- 🎭 Epilogue and post-credits scene
+- 🌐 Completely browser-based gameplay
+
+---
+
+## 🦸 Playable Characters
+
+| Character | Superpower |
+|-----------|------------|
+| Cassian Vale | Gravity Well |
+| Elara Voss | Temporal Reconstruction |
+| Zevran Kael | Spatial Rift |
+| Nyra Solen | Stellar Navigation |
+| Darius Kade | Mass Forge |
+| Lyra Thorne | Time Reversal |
+| Riven Ash | Shadow Veil |
+| Soren Dray | Plasma Reflection |
+| Mira | Living Shield |
+| Atlas-9 | Machine Communion |
+| Kaia Ren | Elemental Transference |
+| Orion West | Relic Resonance |
+
+Each character brings a distinct ability and perspective to the campaign.
+
+---
+
+## 🕹️ Game Controls
+
+| Key | Action |
+|-----|--------|
+| W A S D | Movement |
+| Shift | Sprint |
+| Mouse Drag | Rotate Camera |
+| Space | Jump / Climb |
+| E | Interact |
+| Q | Signature Superpower |
+| R | Shield / Parry |
+| F | Melee Attack |
+| J / Left Click | Shoot |
+| C | Dodge |
+| X | Charged Special Attack |
+| Z | Sneak / Descend |
+| H | Hint |
+| Tab | Objectives / Clues |
+| Enter | Advance Cinematic |
+| Esc | Pause / Back |
+
+Some controls change depending on the character and mission.
+
+---
+
+## 🛠️ Technology Stack
+
+| Technology | Purpose |
+|------------|---------|
+| HTML5 | Game structure |
+| CSS3 | User interface and styling |
+| JavaScript | Game logic and mechanics |
+| Three.js | 3D rendering |
+| WebGL | Hardware-accelerated graphics |
+| LocalStorage | Checkpoints and progress |
+| Node.js | Local development and testing |
+
+---
+
+## 📁 Project Structure
+
+```text
+The-Last-Horizon/
+├── README.md
+└── The_Last_Horizon/
+    ├── dist/
+    │   ├── index.html
+    │   ├── engine.js
+    │   ├── story.js
+    │   ├── lore.js
+    │   ├── ui.js
+    │   ├── style.css
+    │   ├── three.js
+    │   ├── *.webp
+    │   ├── *.mp3
+    │   └── *.woff2
+    ├── serve.mjs
+    ├── release.mjs
+    ├── check-release.cjs
+    └── README.md
+```
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Git
+- Node.js
+- A modern web browser
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/akshit-saharia/The-Last-Horizon.git
+```
+
+### 2. Navigate to the project directory
+
+```bash
+cd The-Last-Horizon/The_Last_Horizon
+```
+
+### 3. Start the local server
+
+```bash
+node serve.mjs
+```
+
+### 4. Launch the game
+
+Open the following URL in your browser.
+
+[http://localhost:8080](http://127.0.0.1:8080)
+
+All required game dependencies are bundled with the project.
+
+---
+
+## 💻 Development
+
+### Source Files
+
+| File | Description |
+|------|-------------|
+| `engine.js` | Game engine, combat, movement and camera |
+| `story.js` | Chapters, dialogue, objectives and abilities |
+| `lore.js` | Character biographies and background stories |
+| `ui.js` | Menus, puzzles and checkpoint management |
+| `style.css` | Game interface and responsive styling |
+| `three.js` | 3D rendering library |
+
+### Build the Game
+
+```bash
+node release.mjs
+```
+
+### Run Automated Tests
+
+```bash
+node check-release.cjs
+```
+
+The automated engine tests cover campaign progression, combat encounters, save functionality and all 230 checkpoints.
+
+---
+
+## 💾 Save System
+
+The game automatically saves progress using browser LocalStorage.
+
+- Resume from the previous checkpoint.
+- Replay completed chapters.
+- Switch between campaign saves.
+- Access individual chapters through Chapter Select.
+
+Use the same browser profile and website address to retain your progress.
+
+---
+
+## 🔮 Future Improvements
+
+- Enhanced 3D character models
+- Improved character animations
+- Voice acting and cinematic cutscenes
+- Advanced enemy AI
+- Improved lighting and visual effects
+- Performance optimisation
+- Controller support
+- Enhanced environmental interactions
+
+---
+
+## 👨‍💻 Author
+
+**Akshit Saharia**
+
+Developed with AI-assisted programming and creative tools.
+
+[![GitHub](https://img.shields.io/badge/GitHub-akshit--saharia-black?logo=github)](https://github.com/akshit-saharia)
+
+---
+
+## ⭐ Support
+
+If you enjoyed playing The Last Horizon, consider giving this repository a star!
+
+---
+
+<div align="center">
+
+### 🌌 Twelve Heroes. Four Villains. One Last Horizon.
+
+**[🎮 PLAY NOW](https://the-last-horizon-first-light.jocosealpaca32768.chatgpt.site/?campaign=complete)**
+
+</div>
